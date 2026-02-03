@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Qarshi 3-son texnikumi</title>
+    <style>
+        :root { 
+            --primary: #1e3c72; 
+            --dark: #34495e; 
+            --orange: #e67e22; 
+            --green: #27ae60; 
+            --red: #e74c3c; 
+            --bg-light: #eef2f3;
+        }
+
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            margin: 0; 
+            padding: 0;
+            /* ASOSIY FON: Gradient va mavhum naqsh */
+            background-color: var(--bg-light);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(30, 60, 114, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(230, 126, 34, 0.05) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        /* Tepasidagi sarlavha qismi */
+        .welcome-header { 
+            background: linear-gradient(135deg, var(--primary), #2a5298); 
+            color: white; 
+            padding: 60px 20px; 
+            text-align: center; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Statistika paneli */
+        .stat-banner { 
+            display: flex; 
+            justify-content: center; 
+            gap: 30px; 
+            background: rgba(255, 255, 255, 0.95); 
+            padding: 20px 40px; 
+            margin: -35px auto 30px; 
+            width: fit-content; 
+            border-radius: 50px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+            position: relative; 
+            z-index: 10;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .stat-item { text-align: center; font-weight: bold; padding: 0 20px; border-right: 1px solid #ddd; }
+        .stat-item:last-child { border-right: none; }
+        .stat-item span { display: block; color: var(--primary); font-size: 26px; }
+
+        nav { 
+            background: rgba(52, 73, 94, 0.9); 
+            padding: 15px; 
+            text-align: center; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        nav a { color: white; margin: 0 20px; text-decoration: none; font-weight: bold; cursor: pointer; font-size: 14px; text-transform: uppercase; transition: 0.3s; }
+        nav a:hover { color: var(--orange); }
+
+        .container { padding: 40px 20px; max-width: 1200px; margin: auto; min-height: 100vh; }
+        .hidden { display: none; }
+
+        /* Admin Paneli */
+        .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-bottom: 50px; }
+        .admin-box { background: white; padding: 25px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-top: 5px solid var(--orange); }
+        input, textarea { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #eee; border-radius: 10px; box-sizing: border-box; background: #f9f9f9; }
+        button { background: var(--green); color: white; border: none; padding: 14px; cursor: pointer; border-radius: 10px; width: 100%; font-weight: bold; transition: 0.3s; }
+        button:hover { filter: brightness(1.1); transform: translateY(-2px); }
+
+        /* Kartochkalar dizayni */
+        .display-area { display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 35px; }
+        .item-card { 
+            background: white; 
+            border-radius: 25px; 
+            overflow: hidden; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.07); 
+            border: 1px solid rgba(255,255,255,0.8); 
+            transition: 0.3s;
+        }
+        .item-card:hover { transform: translateY(-10px); box-shadow: 0 20px 45px rgba(0,0,0,0.12); }
+        
+        .card-image-box { width: 100%; background: #111; display: flex; align-items: center; justify-content: center; }
+        .card-image-box img { width: 100%; height: 550px; object-fit: contain; display: block; }
+        
+        .card-text-box { padding: 30px; color: #333; line-height: 1.8; font-size: 18px; }
+        .delete-btn { background: var(--red); width: 85%; margin: 0 auto 25px; display: block; }
+
+        .login-container { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 20px; 
+            max-width: 400px; 
+            margin: 100px auto; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center; 
+        }
+
+        h2.section-title { text-align: center; color: var(--primary); margin-bottom: 40px; font-size: 32px; text-transform: uppercase; letter-spacing: 2px; }
+    </style>
+</head>
+<body>
+
+<div class="welcome-header">
+    <h1>Xush kelibsiz!</h1>
+    <h2>Qarshi shahar 3-son texnikumi</h2>
+</div>
+
+<div class="stat-banner">
+    <div class="stat-item">O'qituvchilar <span id="count-tea">0</span></div>
+    <div class="stat-item">O'quvchilar <span id="count-stu">0</span></div>
+</div>
+
+<nav>
+    <a onclick="showSection('home')">🏠 Bosh sahifa</a>
+    <a onclick="showSection('login')" style="color: #f1c40f;">⚙️ Admin Panel</a>
+</nav>
+
+<div class="container">
+    <div id="homeSection">
+        <h2 class="section-title">Yangiliklar va Foto-lavhalar</h2>
+        <div id="mainDisplay" class="display-area"></div>
+    </div>
+
+    <div id="loginSection" class="hidden">
+        <div class="login-container">
+            <h3>Admin parolini kiriting</h3>
+            <input type="password" id="adminPass" placeholder="Parolni yozing...">
+            <button onclick="checkPass()">Kirish</button>
+        </div>
+    </div>
+
+    <div id="adminSection" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px;">
+            <h2 style="color:var(--orange);">🛠 Boshqaruv Markazi</h2>
+            <button onclick="logout()" style="width:120px; background:#7f8c8d;">Chiqish</button>
+        </div>
+        
+        <div class="admin-grid">
+            <div class="admin-box">
+                <h3>📊 Statistika</h3>
+                <input type="number" id="inpTea" placeholder="O'qituvchilar soni">
+                <input type="number" id="inpStu" placeholder="O'quvchilar soni">
+                <button onclick="updateStats()" style="background:var(--primary)">Yangilash</button>
+            </div>
+
+            <div class="admin-box">
+                <h3>📝 Matn Qo'shish</h3>
+                <textarea id="textOnlyInput" rows="4" placeholder="Yangilik matni..."></textarea>
+                <button onclick="addTextPost()" style="background:var(--primary)">Matnni chiqarish</button>
+            </div>
+
+            <div class="admin-box">
+                <h3>🖼 Rasm Qo'shish</h3>
+                <input type="file" id="imageOnlyInput" accept="image/*">
+                <button onclick="addImagePost()" style="background:var(--primary)">Rasmni chiqarish</button>
+            </div>
+        </div>
+
+        <hr style="opacity: 0.2; margin: 50px 0;">
+        <h3 style="color:var(--red); text-align: center;">Mavjud postlarni boshqarish</h3>
+        <div id="adminDisplay" class="display-area"></div>
+    </div>
+</div>
+
+<script>
+    const ADMIN_PASSWORD = "7767";
+    let posts = JSON.parse(localStorage.getItem('posts')) || [];
+    let stats = JSON.parse(localStorage.getItem('stats')) || { tea: 0, stu: 0 };
+
+    function showSection(section) {
+        document.getElementById('homeSection').classList.add('hidden');
+        document.getElementById('loginSection').classList.add('hidden');
+        document.getElementById('adminSection').classList.add('hidden');
+        document.getElementById(section + 'Section').classList.remove('hidden');
+        window.scrollTo(0,0);
+        renderAll();
+    }
+
+    function checkPass() {
+        if(document.getElementById('adminPass').value === ADMIN_PASSWORD) showSection('admin');
+        else alert("Parol xato!");
+        document.getElementById('adminPass').value = "";
+    }
+
+    function logout() { showSection('home'); }
+
+    function updateStats() {
+        stats.tea = document.getElementById('inpTea').value || 0;
+        stats.stu = document.getElementById('inpStu').value || 0;
+        save();
+        alert("Statistika yangilandi!");
+    }
+
+    function addTextPost() {
+        const text = document.getElementById('textOnlyInput').value;
+        if(!text) return alert("Matn kiriting!");
+        posts.push({ id: Date.now(), type: 'text', content: text });
+        document.getElementById('textOnlyInput').value = "";
+        save();
+    }
+
+    function addImagePost() {
+        const fileInput = document.getElementById('imageOnlyInput');
+        const file = fileInput.files[0];
+        if(!file) return alert("Rasm tanlang!");
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            posts.push({ id: Date.now(), type: 'image', src: e.target.result });
+            save();
+            fileInput.value = "";
+        }
+        reader.readAsDataURL(file);
+    }
+
+    function deletePost(id) {
+        if(confirm("Ushbu post butunlay o'chirilsinmi?")) {
+            posts = posts.filter(p => p.id !== id);
+            save();
+        }
+    }
+
+    function save() {
+        localStorage.setItem('posts', JSON.stringify(posts));
+        localStorage.setItem('stats', JSON.stringify(stats));
+        renderAll();
+    }
+
+    function renderAll() {
+        document.getElementById('count-tea').innerText = stats.tea;
+        document.getElementById('count-stu').innerText = stats.stu;
+
+        const main = document.getElementById('mainDisplay');
+        const admin = document.getElementById('adminDisplay');
+        main.innerHTML = ""; admin.innerHTML = "";
+
+        posts.forEach(p => {
+            let contentHTML = "";
+            if(p.type === 'image') {
+                contentHTML = `<div class="card-image-box"><img src="${p.src}"></div>`;
+            } else {
+                contentHTML = `<div class="card-text-box"><p>${p.content}</p></div>`;
+            }
+
+            const card = `<div class="item-card">${contentHTML}</div>`;
+
+            const mDiv = document.createElement('div');
+            mDiv.innerHTML = card;
+            main.prepend(mDiv.firstChild);
+
+            const aDiv = document.createElement('div');
+            aDiv.innerHTML = card;
+            const btn = document.createElement('button');
+            btn.className = "delete-btn";
+            btn.innerText = "🗑 O'chirish";
+            btn.onclick = () => deletePost(p.id);
+            aDiv.firstChild.appendChild(btn);
+            admin.prepend(aDiv.firstChild);
+        });
+    }
+
+    renderAll();
+</script>
+</body>
+</html>
